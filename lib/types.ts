@@ -161,8 +161,6 @@ export interface Notification {
   actor_avatar?: string | null
 }
 
-export const PROFILE_TYPES: ProfileType[] = ["musician", "venue", "promoter", "fan", "employer"]
-
 export const PROFILE_TYPE_LABELS: Record<ProfileType, string> = {
   musician: "Musician",
   venue: "Venue",
