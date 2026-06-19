@@ -76,11 +76,11 @@ export default async function Page() {
               your sound, and grow your career.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Button render={<Link href="/signup" />} size="lg" className="glow-primary">
+              <Button render={<Link href="/signup" />} nativeButton={false} size="lg" className="glow-primary">
                 Join the community
                 <ArrowRight className="size-4" />
               </Button>
-              <Button render={<Link href="/login" />} size="lg" variant="outline">
+              <Button render={<Link href="/login" />} nativeButton={false} size="lg" variant="outline">
                 I already have an account
               </Button>
             </div>
@@ -149,7 +149,7 @@ export default async function Page() {
             <p className="mx-auto mt-4 max-w-xl text-pretty leading-relaxed text-muted-foreground">
               Join thousands of artists and industry pros building careers on MuGivies. It&apos;s free to start.
             </p>
-            <Button render={<Link href="/signup" />} size="lg" className="glow-primary mt-8">
+            <Button render={<Link href="/signup" />} nativeButton={false} size="lg" className="glow-primary mt-8">
               Create your profile
               <ArrowRight className="size-4" />
             </Button>

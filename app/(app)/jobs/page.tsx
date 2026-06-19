@@ -33,7 +33,7 @@ export default async function JobsPage({
         description="Full-time roles, contracts, and gigs across the music industry."
         action={
           <div className="flex items-center gap-2">
-            <Button variant="outline" render={<Link href="/jobs/applications" />}>
+            <Button variant="outline" render={<Link href="/jobs/applications" />} nativeButton={false}>
               <ClipboardList className="size-4" />
               My applications
             </Button>

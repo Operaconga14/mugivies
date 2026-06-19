@@ -47,7 +47,7 @@ export function Sidebar({ user, unread }: { user: User; unread: number }) {
         })}
       </nav>
 
-      <Button render={<Link href="/feed?compose=1" />} className="glow-primary mt-4">
+      <Button render={<Link href="/feed?compose=1" />} nativeButton={false} className="glow-primary mt-4">
         <Plus className="size-4" />
         New post
       </Button>

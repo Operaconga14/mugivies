@@ -37,7 +37,7 @@ export function ProfileHeader({
           />
           <div className="flex items-center gap-2 pb-1">
             {isOwner ? (
-              <Button variant="outline" render={<Link href="/settings/profile" />}>
+              <Button variant="outline" render={<Link href="/settings/profile" />} nativeButton={false}>
                 <Pencil className="size-4" />
                 Edit profile
               </Button>

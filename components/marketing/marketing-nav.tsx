@@ -22,10 +22,10 @@ export function MarketingNav() {
           </a>
         </nav>
         <div className="flex items-center gap-2">
-          <Button render={<Link href="/login" />} variant="ghost" size="sm">
+          <Button render={<Link href="/login" />} nativeButton={false} variant="ghost" size="sm">
             Log in
           </Button>
-          <Button render={<Link href="/signup" />} size="sm" className="glow-primary">
+          <Button render={<Link href="/signup" />} nativeButton={false} size="sm" className="glow-primary">
             Join free
           </Button>
         </div>
