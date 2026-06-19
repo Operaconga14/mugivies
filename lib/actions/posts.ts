@@ -5,7 +5,7 @@ import { query, queryOne } from "@/lib/db"
 import { requireUser } from "@/lib/auth"
 import { commentSchema, postSchema } from "@/lib/validation"
 import { type ActionState, zodError } from "@/lib/action-state"
-import type { ReactionType } from "@/lib/types"
+import type { Comment, ReactionType } from "@/lib/types"
 
 export async function createPost(
   _prev: ActionState,
@@ -32,6 +32,19 @@ export async function createPost(
   )
   revalidatePath("/feed")
   return { ok: true }
+}
+
+/** Fetch comments for a post (used by the lazy comment loader). */
+export async function fetchComments(postId: string): Promise<Comment[]> {
+  return query<Comment>(
+    `SELECT c.id, c.post_id, c.author_id, c.content, c.created_at,
+            u.name AS author_name, u.username AS author_username, u.avatar_url AS author_avatar
+       FROM comments c
+       JOIN users u ON u.id = c.author_id
+      WHERE c.post_id = $1
+      ORDER BY c.created_at ASC`,
+    [postId],
+  )
 }
 
 export async function deletePost(postId: string) {

@@ -1,5 +1,15 @@
 import { z } from "zod"
 
+/**
+ * Postgres `uuid` columns accept any 8-4-4-4-12 hex string, but Zod v4's
+ * `.uuid()` enforces strict RFC 4122 version/variant bits. We validate against
+ * the Postgres-compatible format so any value produced by `gen_random_uuid()`
+ * (or used in seeds/tests) is accepted.
+ */
+export const uuidString = z
+  .string()
+  .regex(/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/, "Invalid ID")
+
 export const profileTypeEnum = z.enum([
   "musician",
   "venue",
@@ -73,17 +83,17 @@ export const postSchema = z.object({
 })
 
 export const commentSchema = z.object({
-  post_id: z.string().uuid(),
+  post_id: uuidString,
   content: z.string().min(1).max(1000),
 })
 
 export const messageSchema = z.object({
-  recipient_id: z.string().uuid(),
+  recipient_id: uuidString,
   content: z.string().min(1).max(2000),
 })
 
 export const applicationSchema = z.object({
-  job_id: z.string().uuid(),
+  job_id: uuidString,
   cover_letter: z.string().max(4000).optional().or(z.literal("")),
 })
 

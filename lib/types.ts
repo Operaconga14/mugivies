@@ -161,12 +161,36 @@ export interface Notification {
   actor_avatar?: string | null
 }
 
+export const PROFILE_TYPES: ProfileType[] = [
+  "musician",
+  "venue",
+  "promoter",
+  "fan",
+  "employer",
+]
+
 export const PROFILE_TYPE_LABELS: Record<ProfileType, string> = {
   musician: "Musician",
   venue: "Venue",
   promoter: "Promoter",
   fan: "Fan",
   employer: "Employer",
+}
+
+export const JOB_TYPE_LABELS: Record<JobType, string> = {
+  full_time: "Full-time",
+  part_time: "Part-time",
+  contract: "Contract",
+  gig: "Gig",
+  internship: "Internship",
+}
+
+export const APPLICATION_STATUS_LABELS: Record<ApplicationStatus, string> = {
+  submitted: "Submitted",
+  reviewing: "Reviewing",
+  shortlisted: "Shortlisted",
+  rejected: "Not selected",
+  hired: "Hired",
 }
 
 export const GENRES = [
