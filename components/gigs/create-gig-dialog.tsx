@@ -79,7 +79,7 @@ export function CreateGigDialog() {
             </div>
             <div>
               <Label>Genre</Label>
-              <Select value={genre} onValueChange={setGenre} required>
+              <Select value={genre} onValueChange={(v) => setGenre(v ?? "")} required>
                 <SelectTrigger>
                   <SelectValue placeholder="Pick one" />
                 </SelectTrigger>

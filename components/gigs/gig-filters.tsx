@@ -37,7 +37,7 @@ export function GigFilters() {
       </div>
       <Select
         value={params.get("genre") ?? "all"}
-        onValueChange={(v) => update("genre", v === "all" ? "" : v)}
+        onValueChange={(v) => update("genre", !v || v === "all" ? "" : v)}
       >
         <SelectTrigger className="sm:w-44">
           <SelectValue placeholder="Genre" />
