@@ -1,9 +1,10 @@
 "use client"
 
 import { useState } from "react"
+import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { experimental_useObject as useObject } from "@ai-sdk/react"
-import { Sparkles, Loader2, Square, Wand2 } from "lucide-react"
+import { Sparkles, Loader2, Square, Wand2, Settings2 } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -19,35 +20,40 @@ import {
   MOOD_PRESETS,
   type PartialSongAnalysis,
 } from "@/lib/mugi-ai/schema"
+import { MUGI_MODELS } from "@/lib/mugi-ai/models"
+import type { MugiSettings } from "@/lib/mugi-ai/settings"
 import type { SavedAnalysis } from "@/lib/data/analyses"
 import { cn } from "@/lib/utils"
 
-export function MugiAiStudio({ history }: { history: SavedAnalysis[] }) {
+export function MugiAiStudio({
+  history,
+  settings,
+}: {
+  history: SavedAnalysis[]
+  settings: MugiSettings
+}) {
   const router = useRouter()
   const [title, setTitle] = useState("")
-  const [genre, setGenre] = useState("")
+  const [genre, setGenre] = useState(settings.default_genre ?? "")
   const [mood, setMood] = useState("")
   const [description, setDescription] = useState("")
   const [viewing, setViewing] = useState<PartialSongAnalysis | null>(null)
+  const [activeId, setActiveId] = useState<string | null>(null)
+
+  const activeModel = MUGI_MODELS.find((m) => m.id === settings.default_model)
 
   const { object, submit, isLoading, stop, error } = useObject({
     api: "/api/mugi-ai",
     schema: songAnalysisSchema,
     onFinish({ object, error }) {
       if (error || !object) {
-        // Distinguish AI Gateway billing/config errors from transient failures.
-        const msg = (error?.message ?? "").toLowerCase()
-        if (msg.includes("credit card") || msg.includes("gateway") || msg.includes("verification")) {
-          toast.error("AI Gateway isn't enabled for this project yet. Add a payment method in Vercel to unlock MugiAI.")
-        } else {
-          toast.error("MugiAI couldn't complete the analysis. Please try again.")
-        }
+        toast.error("MugiAI couldn't complete the analysis. Please try a different model in Settings or try again.")
         return
       }
       saveAnalysis({ title, genre, mood, description, analysis: object })
         .then((res) => {
           if (res.ok) {
-            toast.success("Analysis saved to your studio history.")
+            toast.success("Analysis saved to your history.")
             router.refresh()
           }
         })
@@ -61,7 +67,18 @@ export function MugiAiStudio({ history }: { history: SavedAnalysis[] }) {
       return
     }
     setViewing(null)
+    setActiveId(null)
     submit({ title: title.trim(), genre: genre.trim(), mood: mood.trim(), description: description.trim() })
+  }
+
+  function handleNew() {
+    if (isLoading) stop()
+    setViewing(null)
+    setActiveId(null)
+    setTitle("")
+    setMood("")
+    setDescription("")
+    setGenre(settings.default_genre ?? "")
   }
 
   // What to show in the report panel: a saved/selected report, or the live stream.
@@ -69,19 +86,53 @@ export function MugiAiStudio({ history }: { history: SavedAnalysis[] }) {
   const showReport = isLoading || shown
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[380px_1fr]">
-      {/* Composer + history */}
-      <div className="flex flex-col gap-6">
+    <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
+      {/* History sidebar */}
+      <div className="order-2 lg:order-1">
+        <AnalysisHistory
+          history={history}
+          activeId={activeId}
+          onNew={handleNew}
+          onSelect={(a) => {
+            setViewing(a.analysis)
+            setActiveId(a.id)
+          }}
+        />
+      </div>
+
+      {/* Composer + report */}
+      <div className="order-1 grid min-w-0 gap-6 lg:order-2 xl:grid-cols-[360px_1fr]">
         <div className="rounded-2xl border border-border bg-card p-5">
-          <div className="flex items-center gap-2">
-            <span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground glow-primary">
-              <Wand2 className="size-5" />
-            </span>
-            <div>
-              <h2 className="font-heading text-lg font-bold leading-none">MugiAI Analysis</h2>
-              <p className="text-xs text-muted-foreground">Music theory & production report</p>
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground glow-primary">
+                <Wand2 className="size-5" />
+              </span>
+              <div>
+                <h2 className="font-heading text-lg font-bold leading-none">MugiAI Analysis</h2>
+                <p className="text-xs text-muted-foreground">Music theory & production report</p>
+              </div>
             </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              render={<Link href="/studio/settings" />}
+              nativeButton={false}
+              aria-label="MugiAI settings"
+            >
+              <Settings2 className="size-5" />
+            </Button>
           </div>
+
+          <Link
+            href="/studio/settings"
+            className="mt-3 inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
+          >
+            Model:
+            <Badge variant="secondary" className="font-medium">
+              {activeModel?.label ?? "Default"}
+            </Badge>
+          </Link>
 
           <div className="mt-5 flex flex-col gap-4">
             <div className="flex flex-col gap-1.5">
@@ -167,39 +218,32 @@ export function MugiAiStudio({ history }: { history: SavedAnalysis[] }) {
 
             {error && (
               <p className="text-sm text-destructive">
-                MugiAI couldn&apos;t run. This usually means AI Gateway billing isn&apos;t enabled for the project
-                yet — add a payment method in Vercel, then try again.
+                MugiAI couldn&apos;t run. Try a different model in Settings, then try again.
               </p>
             )}
           </div>
         </div>
 
-        <AnalysisHistory
-          history={history}
-          onSelect={(a) => setViewing(a.analysis)}
-          activeId={null}
-        />
-      </div>
-
-      {/* Report panel */}
-      <div className="min-w-0">
-        {showReport ? (
-          <>
-            {isLoading && (
-              <div className="mb-4 flex items-center gap-2 rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm text-primary">
-                <Loader2 className="size-4 animate-spin" />
-                MugiAI is analyzing your song…
-              </div>
-            )}
-            {shown ? (
-              <AnalysisReport analysis={shown} />
-            ) : (
-              <div className="h-64 animate-pulse rounded-xl border border-border bg-muted/30" />
-            )}
-          </>
-        ) : (
-          <EmptyState />
-        )}
+        {/* Report panel */}
+        <div className="min-w-0">
+          {showReport ? (
+            <>
+              {isLoading && (
+                <div className="mb-4 flex items-center gap-2 rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm text-primary">
+                  <Loader2 className="size-4 animate-spin" />
+                  MugiAI is analyzing your song…
+                </div>
+              )}
+              {shown ? (
+                <AnalysisReport analysis={shown} />
+              ) : (
+                <div className="h-64 animate-pulse rounded-xl border border-border bg-muted/30" />
+              )}
+            </>
+          ) : (
+            <EmptyState />
+          )}
+        </div>
       </div>
     </div>
   )
