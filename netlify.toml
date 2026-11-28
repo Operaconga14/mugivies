@@ -1,4 +1,4 @@
 [build]
     base = "frontend"
-    command = "pnpm build"
+     command = "pnpm build"
     publish = ".next"
