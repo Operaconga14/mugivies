@@ -1,4 +1,6 @@
 [build]
-    base = "frontend"
-     command = "pnpm build"
-    publish = ".next"
+  base = "frontend"
+  command = "pnpm build"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
