@@ -11,7 +11,16 @@
 }
 
 
+/* body {
+  background: var(--background);
+  color: var(--white);
+} */
+
+html,
 body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
   background: var(--background);
   color: var(--white);
 }

@@ -10,7 +10,7 @@ import Link from "next/link";
 
 export default function LSections() {
     return (
-        <>
+        <div className="md:px-10">
             {/* Mobile Design */}
             <div className="flex flex-col gap-7 md:hidden px-4 mb-3">
                 {/* Section 1 */}
@@ -156,6 +156,155 @@ export default function LSections() {
                     </Link>
                 </div>
             </div>
-        </>
+            {/* End of Mobile View */}
+
+            {/* Desktop View */}
+            <div className="flex flex-col gap-50 mt-20 hidden md:flex lg:px-20">
+                {/* Section 1 */}
+                <div className="flex items-center justify-between bg-[var(--dead-green-1)] h-50 px-10 rounded-md">
+                    <div className="flex flex-col">
+                        <h1 className="text-green-500 text-[12px] font-bold">
+                            BUILT FOR THE WHOLE INDUSTRY
+                        </h1>
+                        <h1 className="text-[30px] font-bold">
+                            One community. Every side of music.
+                        </h1>
+                    </div>
+                    <div className="overflow-hidden">
+                        <div className="flex mt-5 gap-10 text-[20px] text-[var(--dead-green)]">
+                            <div className="flex gap-2">
+                                <div className="flex gap-2 items-center">
+                                    <Music width={20} /> &middot;
+                                    <p className="">Artist</p> &middot;
+                                </div>
+                                <div className="flex gap-2 items-center ">
+                                    <RulerDimensionLine width={20} />
+                                    &middot;
+                                    <p className="">Venues</p>&middot;
+                                </div>
+                                <div className="flex gap-2 items-center ">
+                                    <Asterisk width={20} />
+                                    &middot;
+                                    <p className="">Promoters</p>&middot;
+                                </div>
+                                <div className="flex gap-2 items-center">
+                                    <ArrowUpRight width={20} />
+                                    &middot;
+                                    <p className="">Employers</p>&middot;
+                                </div>
+                                <div className="flex gap-2 items-center ">
+                                    <Heart width={20} />
+                                    &middot;
+                                    <p className="">Fans</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {/* Section 2 */}
+                <div className="flex justify-between items-center gap-4 px-8">
+                    <div className="flex flex-col">
+                        <h1 className="text-green-500 text-[12px] font-bold">
+                            YOUR NEXT CHAPTER STARTS HERE{" "}
+                        </h1>
+                        <h1 className="text-[30px] font-bold">
+                            Turn connections into opportunities.
+                        </h1>
+                    </div>
+                    <div className="flex flex-col gap-1">
+                        <h1 className="text-[16px] font-bold mt-2">
+                            Find gigs & work
+                        </h1>
+                        <p className="text-[var(--dead-green)] text-[14px]">
+                            Explore performance opportunities and music-industry
+                            roles.{" "}
+                        </p>
+                    </div>
+                    <div className="flex flex-col gap-1">
+                        <h1 className="text-[16px] font-bold mt-2">
+                            Meet your people
+                        </h1>
+                        <p className="text-[var(--dead-green)] text-[14px]">
+                            Connect with artists, venues and collaborators.{" "}
+                        </p>
+                    </div>
+                    <div className="flex flex-col gap-1">
+                        <h1 className="text-[16px] font-bold mt-2">
+                            Build your presence
+                        </h1>
+                        <p className="text-[var(--dead-green)] text-[14px]">
+                            Share your work and grow a professional
+                            profile.{" "}
+                        </p>
+                    </div>
+                </div>
+                {/* Section 3 */}
+                <div className="bg-[var(--dead-green-1)] font-semibold gap-5 h-60 justify-center rounded-lg px-8 py-5 flex flex-col">
+                    <div className="flex flex-col gap-1">
+                        <h1 className="text-green-500 text-[12px] font-bold">
+                            A BETTER WAY TO MOVE THROUGH MUSIC
+                        </h1>
+                        <h1 className="text-[30px] font-bold">
+                            From discovery to your next opportunity.
+                        </h1>
+                    </div>
+                    <div className="flex gap-5 justify-between">
+                        <div className="flex flex-col gap-1 w-80">
+                            <h1 className="text-[16px] font-bold mt-2">
+                                01 · Build your profile
+                            </h1>
+                            <p className="text-[var(--dead-green)] text-[14px]">
+                                Show your work, experience, location and what
+                                you’re looking for.
+                            </p>
+                        </div>
+                        <div className="flex flex-col gap-1 w-80">
+                            <h1 className="text-[16px] font-bold mt-2">
+                                02 · Find your people
+                            </h1>
+                            <p className="text-[var(--dead-green)] text-[14px]">
+                                Explore artists, venues, promoters and
+                                music-industry teams.
+                            </p>
+                        </div>
+                        <div className="flex flex-col gap-1 w-80">
+                            <h1 className="text-[16px] font-bold mt-2">
+                                03 · Make it happen
+                            </h1>
+                            <p className="text-[var(--dead-green)] text-[14px]">
+                                Connect directly about gigs, bookings, jobs and
+                                collaborations.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                {/* Last section */}
+                <div className="mb-20 flex justify-between">
+                    <div className="">
+                        <h1 className="text-green-500 text-[12px] font-bold">
+                            ONE NETWORK, MANY WAYS IN
+                        </h1>
+                        <h1 className="text-[30px] font-bold">
+                            A place for every part of the music <br />
+                            community.
+                        </h1>
+                    </div>
+                    <div>
+                        <p className="text-[var(--dead-green)] text-[14px] mb-5">
+                            Artists find stages and collaborators. Venues
+                            discover performers. Promoters bring <br /> lineups
+                            together. Employers meet industry talent. Fans
+                            follow the artists and events <br /> they care
+                            about.
+                        </p>
+                        <Link
+                            href={"/auth/signup"}
+                            className="bg-green-500 px-3 py-3 rounded-sm text-[12px] font-bold">
+                            Find your place on MuGivies
+                        </Link>
+                    </div>
+                </div>
+            </div>
+        </div>
     );
 }
