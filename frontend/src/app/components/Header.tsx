@@ -36,12 +36,12 @@ export default function Header() {
                         <div className="flex flex-col mt-3 gap-3">
                             <Link
                                 className="bg-transparent text-white font-bold text-[14px] border border-green-500/40 text-center rounded-md py-1.5"
-                                href={"/auth/login"}>
+                                href={"/login"}>
                                 Log In
                             </Link>
                             <Link
                                 className=" text-center rounded-md py-1.5 bg-green-500 text-white font-bold text-[14px]"
-                                href={"/auth/signup"}>
+                                href={"/signup"}>
                                 Sign Up
                             </Link>
                         </div>
@@ -67,12 +67,12 @@ export default function Header() {
             <div className="flex mt-3 gap-3 hidden md:flex">
                 <Link
                     className="bg-transparent text-[14px] font-bold border border-green-500/40 text-center rounded-md py-1.5 w-20"
-                    href={"/auth/login"}>
+                    href={"/login"}>
                     Log In
                 </Link>
                 <Link
                     className=" text-center text-[14px] font-bold rounded-md py-1.5 bg-green-700 w-30"
-                    href={"/auth/signup"}>
+                    href={"/signup"}>
                     Join Mugivies
                 </Link>
             </div>

@@ -5,16 +5,17 @@
   --background: #080B09;
   --background-accent: #101612;
   --secondary: #16A34A;
+  --green-dark: #2A352C;
   --green-accent: #13ff6925;
   --dead-green: #69756C;
   --dead-green-1: #101612;
+  --dead-green-2: #171F19;
+  --dead-green-3: #A3ADA5;
+  --input-green: #172019;
+  --form-bg: #1e281f;
 }
 
 
-/* body {
-  background: var(--background);
-  color: var(--white);
-} */
 
 html,
 body {

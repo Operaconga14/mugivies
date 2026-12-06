@@ -24,12 +24,12 @@ export default function Hero() {
                     <div className="flex-col md:flex-row flex gap-3">
                         <Link
                             className="bg-green-600 md:w-50 h-10 flex items-center justify-center text-[12px] font-bold py-1.5 rounded-md"
-                            href={"/auth/signup"}>
+                            href={"/signup"}>
                             Join MuGivies
                         </Link>
                         <Link
                             className="bg-[var(--background-accent)] md:w-50 h-10 flex items-center justify-center text-[12px] font-bold text-center py-1.5 rounded-md"
-                            href={"/auth/signup"}>
+                            href={"/signup"}>
                             Explore the community
                         </Link>
                     </div>

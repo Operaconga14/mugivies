@@ -151,7 +151,7 @@ export default function LSections() {
                     </p>
                     <Link
                         className="bg-green-600 h-10 flex items-center justify-center text-[12px] font-bold py-1.5 rounded-md"
-                        href={"/auth/signup"}>
+                        href={"/signup"}>
                         Join the community
                     </Link>
                 </div>
@@ -298,7 +298,7 @@ export default function LSections() {
                             about.
                         </p>
                         <Link
-                            href={"/auth/signup"}
+                            href={"/signup"}
                             className="bg-green-500 px-3 py-3 rounded-sm text-[12px] font-bold">
                             Find your place on MuGivies
                         </Link>
