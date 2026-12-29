@@ -3,7 +3,7 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../generated/prisma/client.js';
 import { Pool } from 'pg'
 
-dotenv.config({ path: '.env.local' });
+dotenv.config({ path: '.env' });
 
 const connString = new URL(process.env.DATABASE_URL!)
 connString?.searchParams.delete('sslmode');
