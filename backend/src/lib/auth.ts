@@ -3,9 +3,14 @@ import { betterAuth } from "better-auth";
 
 
 export const auth = betterAuth({
-  baseURL: "http://localhost:3000/",
-  plugins: [dash({
-    apiKey: process.env.BETTER_AUTH_API_KEY
-  })],
+  baseURL: "https://mugivies.vercel.app",
+  plugins: [
+    dash({
+      apiKey: process.env.BETTER_AUTH_API_KEY,
+      activityTracking: {
+        enabled: true,
+        updateInterval: 300000
+      }
+    })],
   emailAndPassword: { enabled: true }
 });
