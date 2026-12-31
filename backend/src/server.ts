@@ -1,22 +1,21 @@
 import app from "./app.js";
-import { db, pool } from "./db/prisma.js";
+import { database, pool } from "./db/prisma.js";
 
-const port = Number(process.env.PORT ?? 4000);
+const PORT = Number(process.env.PORT ?? 4000)
 
-async function start() {
-  await Promise.all([
-    db.$queryRaw`SELECT 1`,
-    db.$queryRaw`SELECT 1`,
-  ])
+async function openPool() {
+    await Promise.all([
+        database.$queryRaw`SELECT 1`,
+        database.$queryRaw`SELECT 1`,
+    ])
 
-
-  console.log('Open Pool connections: ', pool.totalCount)
-  console.log('Idle Pool Connections: ', pool.idleCount)
-
+    // Log Coonnection Details
+    console.log(`DB [METRICS]: Opened: ${pool.totalCount} || Idle: ${pool.idleCount} || Waiting: ${pool.waitingCount} || Expired: ${pool.expiredCount}`)
 }
 
-app.listen(port, () => {
-  console.log(`API server listening on port ${port}`);
-});
+// listen to Port
+app.listen(PORT, () => {
+    console.log(`Server listening to PORT: http://localhost:${PORT}`)
+})
 
-start()
+openPool()

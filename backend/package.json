@@ -1,34 +1,42 @@
 {
-  "name": "mugivies-api",
+  "name": "backend",
   "version": "1.0.0",
+  "description": "",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "start": "node dist/server.js",
-    "typecheck": "tsc --noEmit",
-    "build": "prisma generate && tsc",
-    "postinstall": "prisma generate",
-    "contract:emit": "prisma contract emit"
+    "test": "",
+    "postinstall": "prisma skills sync || exit 0"
   },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.29.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.29.0",
+  "type": "module",
   "dependencies": {
-    "@better-auth/infra": "^0.4.36",
+    "@auth/express": "^0.12.3",
+    "@better-auth/prisma-adapter": "^1.7.32",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "better-auth": "^1.7.32",
     "dotenv": "^18.0.10",
-    "express": "^5.1.0",
-    "pg": "^8.23.1",
-    "pino": "^10.4.0",
-    "pino-http": "^11.0.0",
-    "temporal-polyfill": "^1.0.9"
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
-    "@types/express": "^5.0.3",
-    "@types/node": "^22.15.30",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
     "prisma": "^7.10.1",
-    "tsx": "^4.20.3",
-    "typescript": "^5.8.3"
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
   }
 }

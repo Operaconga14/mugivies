@@ -1,6 +1,6 @@
-class RegisterDto {
-    name!: string
+export class RegisterDto {
     email!: string
-    role!: string
+    name!: string
+    accountType!: string
     password!: string
 }
